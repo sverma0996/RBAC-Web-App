@@ -1,0 +1,15 @@
+<h2>Role Management</h2>
+
+<form [formGroup]="form" (ngSubmit)="addRole()">
+  <input formControlName="name" placeholder="Role Name" />
+  <input formControlName="pages" placeholder="Pages (comma separated)" />
+  <input formControlName="features" placeholder="Features (add,edit,delete)" />
+  <button type="submit">Add Role</button>
+</form>
+
+<ul>
+  <li *ngFor="let r of roles; let i = index">
+    {{ r.name }} - Pages: {{ r.pages.join(', ') }} | Features: {{ r.features.join(', ') }}
+    <button (click)="deleteRole(i)">Delete</button>
+  </li>
+</ul>

@@ -1,0 +1,22 @@
+<h2>User Management</h2>
+
+@if (can('add')) {
+<form [formGroup]="form" (ngSubmit)="addUser()">
+  <input formControlName="username" placeholder="Username" />
+  <input formControlName="password" placeholder="Password" type="password" />
+  <select formControlName="role">
+    <option *ngFor="let r of roles" [value]="r.name">{{ r.name }}</option>
+  </select>
+  <button type="submit">Add User</button>
+</form>
+}
+
+<ul>
+  @for (u of users; track $index) {
+  <li>
+    {{ u.username }} ({{ u.role }}) @if (can('delete')) {
+    <button (click)="deleteUser($index)">Delete</button>
+    }
+  </li>
+  }
+</ul>

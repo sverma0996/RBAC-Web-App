@@ -1,0 +1,10 @@
+<h2>Dashboard</h2>
+<p>Welcome, {{ user?.username }}</p>
+@if (can('users')) {
+<button (click)="go('users')">Users</button>
+} @if (can('roles')) {
+<button (click)="go('roles')">Roles</button>
+} @if (can('reports')) {
+<button (click)="go('reports')">Reports</button>
+}
+<button (click)="logout()">Logout</button>
